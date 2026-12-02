@@ -23,6 +23,7 @@
 ghcFlags=(
     -isrc
     -O2
+    -Wno-x-partial
 
     -XAllowAmbiguousTypes
     -XApplicativeDo

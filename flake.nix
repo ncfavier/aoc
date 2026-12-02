@@ -25,6 +25,7 @@
           linear
           megaparsec
           MemoTrie
+          mod
           modular-arithmetic
           monad-dijkstra
           mtl
