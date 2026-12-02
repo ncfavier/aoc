@@ -2,7 +2,7 @@ module Day02 where
 
 import AOC
 
-import Data.Modular
+import Data.Mod
 import Numeric.Lens
 
 format = eachLine ((,) <$> anySingle <* " " <*> anySingle)
@@ -10,8 +10,8 @@ format = eachLine ((,) <$> anySingle <* " " <*> anySingle)
 data RPS = Rock | Paper | Scissors deriving (Eq, Enum, Show)
 
 -- | Assuming @a@ is a type with three elements, then it is isomorphic to the integers mod 3.
-mod3 :: Enum a => Iso' a (Int `Mod` 3)
-mod3 = from enum . iso toMod unMod
+mod3 :: Enum a => Iso' a (Mod 3)
+mod3 = from enum . enum
 
 -- | The game of rock-paper-scissors: given one of the players' move, there is a one-to-one
 -- correspondence between the other player's moves and the outcomes.
