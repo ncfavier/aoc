@@ -60,7 +60,7 @@ import Data.IntegerInterval qualified as II
 import Data.Interval qualified as I
 import Data.IntervalSet qualified as IS
 import Data.Ix hiding (index)
-import Data.List hiding (uncons)
+import Data.List hiding (uncons, unsnoc, unzip)
 import Data.List.Split (splitOn, chunksOf, divvy)
 import Data.Map (Map)
 import Data.Map qualified as Map
@@ -233,6 +233,9 @@ firstDuplicate = firstDuplicateBy id
 pairs :: [a] -> [(a, a)]
 pairs [] = []
 pairs (x:xs) = (x,) <$> xs <|> pairs xs
+
+consecutivePairs :: [a] -> [(a, a)]
+consecutivePairs = zip <*> tail
 
 pickOne :: [a] -> [(a, [a])]
 pickOne l = [(y, xs ++ ys) | (xs, y:ys) <- zip (inits l) (tails l)]
