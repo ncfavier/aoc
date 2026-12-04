@@ -5,7 +5,6 @@ module AOC ( module AOC
            , module Control.Lens
            , module Control.Monad
            , module Control.Monad.Combinators.Expr
-           , module Control.Monad.Search
            , module Control.Monad.State
            , module Control.Monad.Writer
            , module Data.Bits
