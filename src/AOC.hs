@@ -261,8 +261,14 @@ fromTo from to | from <= to = [from..to]
 alt :: (Foldable t, Alternative f) => t a -> f a
 alt = alaf Alt foldMap pure
 
-invGraph :: Ord a => Map a [a] -> Map a [a]
-invGraph m = Map.fromListWith (++) ([(v, [k]) | (k, vs) <- Map.assocs m, v <- vs] ++ [(k, []) | k <- Map.keys m])
+invRel :: (Ord a, Ord b) => Map a (Set b) -> Map b (Set a)
+invRel m = Map.fromListWith (<>) [(v, Set.singleton k) | (k, vs) <- Map.assocs m, v <- toList vs]
+
+invFun :: (Ord a, Ord b) => Map a b -> Map b (Set a)
+invFun m = invRel (Set.singleton <$> m)
+
+invIso :: Ord b => Map a b -> Map b a
+invIso m = Map.fromList [(v, k) | (k, v) <- Map.assocs m]
 
 -- Functions and memoizing
 
